@@ -1,38 +1,37 @@
-// const fs = require("fs");
-// import fs from "fs"
+// import fs from "fs";
 
-// console.log("Start");
+// // fs.writeFile("data.txt","Hello Mohit\nWelcome to Backend Course",(err)=>{
+// //     if(err){
+// //         console.log("Error Written file");
+// //     }
+// //     console.log("File created successfully")
+// // })
 
-// fs.readFile("data.txt","utf8",(err,data)=>{
+// // fs.writeFileSync("data.txt","This is Sync Data Written");
+// // console.log("File created successfully");
+
+// fs.appendFile("data.txt","\nNew Line Added",(err)=>{
 //     if(err){
-//         console.log("Error: ", err.message);
+//         console.log("Error update file");
 //         return;
 //     }
-//     console.log("File Content: ");
-//     console.log(data)
+//     console.log("Data Appended Successfully");
 // })
 
-// console.log("End");
+// // fs.unlink("data.txt")
 
-// import fs from "fs"
+import fs from 'node:fs/promises';
+// const fs = require("fs").promises;
 
-// console.log("Start");
-
-// const data = fs.readFileSync("data.txt","utf8")
-// console.log(data);
-
-// console.log("End");
-
-const fs = require("fs").promises;
-
-async function readData(){
-
+async function fileOpr(){
     try{
-        const data = await fs.readFile("data.txt", "utf-8");
-        console.log(data);
+        await fs.writeFile("demo.txt", "Hello World");
+        await fs.appendFile("demo.txt", "\nAppend Data");
+        // await fs.unlink("demo.txt");
+        await fs.readFile("demo.txt","utf-8",(data))
+        console.log("All Opration done",readFile);
     } catch(err){
-        console.log("Error: ", err);
+        console.log("Error", err);
     }
-    
 }
-readData();
+fileOpr();
