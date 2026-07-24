@@ -1,33 +1,39 @@
-//path
+//OS Module
 
-// const path = require("path");
+// const os = require("os");
+// console.log(os.platform());
+// console.log(os.arch());
+// console.log((os.freemem()/1024/1024/1024).toFixed(2),"GB");
+// console.log(os.cpus());
+// console.log(os.hostname());
 
-// const filepath = path.join(__dirname,"data","demo.txt");
-// console.log(filepath);
-// console.log(__dirname);
+//events core Module
 
-// const file = "/Users/mohitkumar/Desktop/NodeJS/index.js"
-// console.log(path.basename(file));
+const { EventEmitter } = require("events");
 
-// console.log(path.extname("data.txt"));
+const myEmmitter = new EventEmitter();
 
-// const fullpath = path.resolve("files","data.txt");
-// console.log(fullpath);
+// //Listener regiter
+// myEmmitter.on("greet",()=>{
+//     console.log("Hello Mohit");
+// })
 
-const fs = require("fs");
-const path = require("path");
+// myEmmitter.emit("greet")
 
-const filepath = path.join(__dirname,"data","data.txt");
-// console.log(filepath);
+// myEmmitter.once("userLogin",(user)=>{
+//     console.log(`Guest has logged in`);
+// });
 
-fs.readFile(filepath,"utf8",(err,data)=>{
-    if(err){
-        console.log("Error",err);
-        return
-    }
-    console.log(data);
-});
+// myEmmitter.once("userLogin",(user)=>{
+//     console.log(`Guest has logged in ${user}`);
+// });
 
+// myEmmitter.emit("userLogin","Mohit")
+// myEmmitter.emit("userLogin","Rohit")
 
+//Listener regiter
+myEmmitter.on("error",(err)=>{
+    console.log("error: ", err.message);
+})
 
-
+myEmmitter.emit("error", new Error("Something went wrong"))
