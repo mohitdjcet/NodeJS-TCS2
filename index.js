@@ -1,34 +1,32 @@
-// const chalk = require("chalk");
+import express from "express";
 
-// console.log(chalk.red("Hello Mohit"))
+const app = express();
+const PORT = 3001;
 
-// function greet(name,callback){
-//     console.log("Hello"+ name);
-//     callback()
-// }
-// function sayBye(){
-//     console.log("GoodBye !");
-// }
+//Middleware
+app.use(express.json())
 
-// greet("Mohit",sayBye)
-
-// console.log("Start");
-// setTimeout(function(){
-//     console.log("Task Complete");
-// },2000);
-// console.log("End");
-
-// import axios from "axios";
-
-async function getUsers(){
-    try{
-        // const res = await axios.get("https://jsonplaceholder.typicode.com/users");
-        const res = await fetch("https://jsonplaceholder.typicode.com/users");
-        const data = await res.json();
-        console.log(data);
-    } catch(error){
-        console.log("Error: ", error.message);
+//Home Route
+app.get("/",(req,res)=>{
+    const data={
+        "name":"Mohit",
+        "age":30
     }
-}
-getUsers()
+    res.json({
+        message:"GET API is workign fine",
+        data:data
+    })
+});
 
+app.post("/data",(req,res)=>{
+    const userData= req.body;
+
+    res.json({
+        message:"Data received Fine",
+        data: userData
+    })
+});
+
+app.listen(PORT,()=>{
+    console.log("Server is running on port 3001");
+})
