@@ -1,32 +1,67 @@
 import express from "express";
 
 const app = express();
-const PORT = 3001;
 
-//Middleware
-app.use(express.json())
+app.use(express.json());
 
-//Home Route
-app.get("/",(req,res)=>{
-    const data={
-        "name":"Mohit",
-        "age":30
-    }
-    res.json({
-        message:"GET API is workign fine",
-        data:data
-    })
+let users = [
+  { id: 1, name: "Mohit" },
+  { id: 2, name: "Rahul" },
+];
+
+app.get("/", (req, res) => {
+  res.json({
+    msg: "User Fetch Data",
+    data: users,
+  });
 });
 
-app.post("/data",(req,res)=>{
-    const userData= req.body;
+app.post("/add-user", (req, res) => {
+  const user = req.body;
 
-    res.json({
-        message:"Data received Fine",
-        data: userData
-    })
+  res.json({
+    message: "User added successfully",
+    user: user,
+  });
 });
 
-app.listen(PORT,()=>{
-    console.log("Server is running on port 3001");
-})
+app.put("/update-user/:id", (req, res) => {
+  const userId = parseInt(req.params.id);
+  const newName = req.body.name;
+
+  const user = users.find((u) => u.id === userId);
+
+  if (user) {
+    user.name = newName;
+    res.json({
+      message: "User Updated successfully",
+      users,
+    });
+  } else {
+    res.status(404).json({
+      message: "User not found",
+    });
+  }
+});
+
+app.delete("/delete-user/:id", (req, res) => {
+  const userId = parseInt(req.params.id);
+
+  const newUser = users.filter((u) => u.id !== userId);
+
+  if (newUser.length !== users.length) {
+    users = newUser;
+    res.json({
+      message: "User Deleted fine",
+      users,
+    });
+  } else {
+    res.status(404).json({
+      message: "User not found",
+    });
+  }
+});
+
+app.listen(3001, () => {
+  console.log("Server is running on port 3001");
+});
