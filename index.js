@@ -2,12 +2,24 @@ import express from "express";
 
 const app = express();
 
-app.use(express.json());
+const logger = (req,res,next)=>{
+  console.log(`${req.method} ${req.url}`);
+  next();
+}
+
+// app.use(logger)
+// app.use(express.json());
+app.use(express.urlencoded({extended:true}))
 
 let users = [
   { id: 1, name: "Mohit" },
   { id: 2, name: "Rahul" },
 ];
+
+app.post("/form",(req,res)=>{
+  console.log(req.body);
+  res.send("Form Data Received")
+})
 
 app.get("/", (req, res) => {
   res.json({
