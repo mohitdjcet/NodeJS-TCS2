@@ -1,0 +1,3 @@
+function showMsg(){
+    alert("Welcome")
+}
