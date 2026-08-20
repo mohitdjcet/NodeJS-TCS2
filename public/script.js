@@ -1,3 +1,0 @@
-function showMsg(){
-    alert("Welcome")
-}
