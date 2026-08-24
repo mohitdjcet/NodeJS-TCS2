@@ -1,28 +1,66 @@
+import mongoose from "mongoose";
 import express from "express";
-import dotenv from "dotenv";
-import { connectDB } from "./config/db.js"
-import router from "./routes/userRoutes.js";
-
-dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000
+const PORT = 3001;
 
-//Middleware
 app.use(express.json())
 
-//Rotes
-app.use("/users",router)
+//DB connect
+mongoose.connect("mongodb://localhost:27017/myApp")
+  .then(()=> console.log("MongoDB Connected"))
+  .catch(err=> console.log("Error", err))
 
-//Home Route
-app.get("/",(req,res)=>{
-  res.json({
-    message:"Express+MD CRUD API"
-  })
+//Schema
+const userSchema = new mongoose.Schema({
+  name: {type:String,required:true},
+  age: Number,
+  email: {type:String, unique:true}
 })
 
-//Start server
-app.listen(PORT, async () => {
-  await connectDB()
-  console.log("Server is running on port 3001");
-});
+//Model
+const User = mongoose.model("User",userSchema)
+
+//Create API
+app.post("/users", async (req,res)=>{
+  const user = new User(req.body);
+  const saved = await user.save();
+  res.json(saved);
+})
+
+//READ API
+app.get("/users", async (req,res)=>{
+  const users = await User.find();
+  res.json({
+    message:"Users Details",
+    data: users
+  });
+})
+
+//Read API based on ID
+app.get("/users/:id", async (req,res)=>{
+  const user = await User.findById(req.params.id);
+  res.json(user);
+})
+
+//Update
+app.put("/users/:id", async (req,res)=>{
+  const updated = await User.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    {new:true}
+  )
+  res.json(updated);
+})
+
+//Deleted
+app.delete("/users/:id", async (req,res)=>{
+  await User.findByIdAndDelete(req.params.id);
+  res.json({
+    message:"Deleted User"
+  });
+})
+
+app.listen(PORT,()=>{
+  console.log("Server running on 3001");
+})
